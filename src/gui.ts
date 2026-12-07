@@ -14,7 +14,6 @@ import {
 import { CjMap } from '@prodigelib/cjmap';
 import { VectorClass } from 'sandstone/variables';
 import { Button } from './button';
-import { NavigationButtonsOptions, PaginatedPage } from './features/paginatedPage';
 import { Page, PageOptions } from './page';
 import { GuiObject, MCFunctionType, SoundEvent } from './types';
 
@@ -77,7 +76,8 @@ export class Gui {
 
 	private defineTrigger(triggerCommandString?: string) {
 		const commandName = triggerCommandString ?? this.name;
-		this.trigger = Objective.create(commandName, 'trigger')('@s');
+		scoreboard.objectives.add(commandName, 'trigger');
+		this.trigger = Objective.get(commandName)('@s');
 
 		return MCFunction(`__lib/gui/${this.name.toLowerCase()}/trigger`, () => {
 			execute.as('@a').at('@s').run(() => {
@@ -177,7 +177,7 @@ export class Gui {
 	}
 
 	public summon() {
-		const isfree = _.and(_.block(rel(0, 0, 0), 'air'), _.not(Selector('@e', { type: 'chest_minecart', tag: [this.tag] })));
+		const isfree = _.and(_.not(_.block(rel(0, 0, 0), 'hopper')), _.not(Selector('@e', { type: 'chest_minecart', tag: [this.tag], distance: [0, 1] })));
 		const newTag = Label('this');
 
 		_.if(isfree, () => {
