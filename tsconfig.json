@@ -18,6 +18,7 @@
   },
   "include": [
     "sandstone.config.ts",
+    "index.ts",
     "src"
   ],
   "exclude": [
